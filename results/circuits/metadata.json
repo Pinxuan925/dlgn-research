@@ -1,0 +1,40 @@
+{
+  "experiment": "matched_fixed_wiring_boolean_trees",
+  "config": {
+    "seed_start": 20000,
+    "num_seeds": 100,
+    "steps": 600,
+    "learning_rate": 0.05,
+    "temperature": 1.0,
+    "init_std": 1.0,
+    "depths": [
+      1,
+      2,
+      3
+    ],
+    "target_gate_codes": [
+      6,
+      8,
+      14
+    ],
+    "checkpoints": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      400,
+      600
+    ],
+    "dtype": "float64"
+  },
+  "num_runs": 900,
+  "elapsed_seconds": 24.26924070000041,
+  "functional_success": "discretized circuit matches target on the complete truth table",
+  "structure_success": "every learned gate equals the generating gate code",
+  "interpretation_boundary": "Functional and structural recovery differ because multiple circuits may implement the same function."
+}

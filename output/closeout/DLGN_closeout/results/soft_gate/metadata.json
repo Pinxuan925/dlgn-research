@@ -1,0 +1,34 @@
+{
+  "experiment": "single_gate_soft_inputs",
+  "config": {
+    "seed_start": 10000,
+    "num_seeds": 200,
+    "steps": 300,
+    "learning_rate": 0.05,
+    "temperature": 1.0,
+    "init_std": 1.0,
+    "train_samples": 128,
+    "beta_alphas": [
+      0.2,
+      1.0,
+      5.0
+    ],
+    "checkpoints": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      300
+    ],
+    "dtype": "float64"
+  },
+  "num_runs": 9600,
+  "paired_initialization_and_inputs": true,
+  "elapsed_seconds": 3.5053964999997334,
+  "interpretation_boundary": "Gate-dependent optimization is permitted here because soft inputs break the binary-corner XOR symmetry."
+}

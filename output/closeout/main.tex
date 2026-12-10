@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{navy}{HTML}{162E49}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\,\mathrm{pp}}
+\hypersetup{pdftitle={Understanding the Trainability of Differentiable Logic Gate Networks},pdfauthor={Pinyuan Li}}
+\begin{document}
+{\large\color{navy} Undergraduate research report}\par
+\vspace{1.1em}
+{\Huge\bfseries\color{navy} Understanding the Trainability of\\ Differentiable Logic Gate Networks\par}
+\vspace{.7em}
+{\large Pinyuan Li \quad November 2026}\par
+\vspace{.7em}
+\section*{Abstract}
+I studied when gradient-based training of a differentiable logic tree recovers the correct Boolean function. All isolated binary-input runs succeeded, consistent with an exact symmetry across the 16 target gates. Composed trees were less reliable despite being able to represent their targets. In one depth-three cohort, 165 of 167 failed discrete circuits already made errors in the continuous model. A pass-through prior increased initial variation and gradient norms but made recovery worse. A signed measure of the parity component improved early prediction of recovery on a separate seed cohort. Redistributing gate probabilities while preserving the current soft and hard functions did not improve recovery over a matched Adam reset. Resetting Adam itself improved recovery in both tested cohorts. These results separate evidence about the function being learnt from evidence about gate confidence and optimiser history.
+
+\section{Research question and context}
+DLGNs train continuous mixtures of Boolean gates and choose discrete gates for inference \cite{petersen22}. I used complete truth tables to separate expressivity from training success. A known gate assignment proves that a network can represent its target, while recovery asks whether the trained discrete circuit actually does so.
+
+Convolutional DLGNs use residual-style initialisation to help signal propagation \cite{petersen24}. My pass-through control tests a related idea in a fixed tree, without reproducing that architecture. Yousefi et al.\ study the gap between training and inference in larger networks \cite{yousefi25}. Complete truth tables let me ask whether individual failed runs already make errors before rounding. R\"uttgers et al.\ study a lower-dimensional gate parametrisation \cite{ruttgers26}; my probability intervention instead preserves the current function within the original 16-way parametrisation. Mommen et al.\ optimise connections as well as gate functions \cite{mommen26}, whereas the wiring here is fixed. The results are not intended as a comparison of image accuracy or hardware efficiency.
+
+The project asks three questions: whether isolated gates are equally learnable, what changes when they are composed, and whether gradients or other internal quantities help explain the difference. The last question motivates the new trajectory analysis and the intervention at a fixed function.
+
+\clearpage
+\section{Model and experimental protocol}
+\subsection{Continuous gates and recovery}
+For two inputs $a,b\in[0,1]$, the four interpolation weights are $(1-a)(1-b)$, $(1-a)b$, $a(1-b)$ and $ab$. Interpolating the four truth-table entries gives $F_j(a,b)$, the continuous extension of gate $j$. A learnable gate has output
+\[
+q(a,b)=\sum_{j=0}^{15}p_jF_j(a,b),\qquad
+p_j=\frac{\exp(\theta_j/\tau)}{\sum_k\exp(\theta_k/\tau)}.
+\]
+Training uses mean binary cross-entropy (BCE) over the complete input table. For the hard model, every mixture is replaced by its largest-logit gate. Recovery means exact agreement on every row, not recovery of a particular internal gate assignment. Soft exact classification means thresholding the final output at $0.5$ and matching every row. It is distinct from an exact real-valued fit. For imbalanced targets, balanced accuracy is a useful secondary check; ordinary accuracy can be high even when every minority row is wrong.
+
+\subsection{Comparisons}
+\begin{center}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}
+\toprule
+Stage & Design \\
+\midrule
+Isolated gates & 16 targets, 200 seeds per target; 300 updates. Binary truth table and three continuous input distributions. \\
+Tree baseline & Balanced trees of depths 1 to 3; XOR, AND and OR; 100 seeds per condition; 600 updates. \\
+Follow-up & New seeds, checkpoints to 3,000 steps, smaller initial logits, pass-through bias and confidence-matched random gate bias. \\
+Closeout & Two further cohorts of 100 seeds each. Checkpoint branches at a fixed function, a balanced mixed target and a matched topology comparison. \\
+\bottomrule
+\end{tabular}
+\end{center}
+All tree experiments use Adam at learning rate $0.05$, temperature 1, complete truth tables and double precision. Where possible, conditions share the underlying random draws. Checkpoints are repeated observations of a single run, not independent trials. The experimental unit in a paired contrast is a seed, not a node or a truth-table row. The two cohorts are reported separately. Paired bootstrap intervals describe uncertainty for the specified protocol.
+
+The pure parity trees use all XOR gates as a representability witness. For the balanced mixed target,
+\[
+y=(x_1\oplus x_2\oplus x_3\oplus x_4)\oplus(x_5\land x_6\land x_7\land x_8),
+\]
+the left subtree uses XOR, the right subtree uses AND and the root uses XOR. Both targets depend on every bit and have 128 positive rows out of 256. I checked these discrete witnesses over the complete truth table before training. The two parity topologies have the same eight distinct leaves and seven internal gates, but different path lengths.
+
+\clearpage
+\section{Isolated gates and failure in composed trees}
+\subsection{A symmetry of the binary-input benchmark}
+Let $t$ be the target truth table of a single gate. Relabel every candidate table $j$ by bitwise $j\oplus t$. Where the target bit is zero, the candidate outputs stay the same; where it is one, every candidate and therefore the soft output are complemented. BCE is invariant when label and prediction are complemented together. Thus the loss for each target equals the all-zero target loss after a permutation of the logits. Under exchangeable initialisation and coordinatewise Adam, the outcomes have the same distribution in exact arithmetic, with no argmax ties or an equivariant tie rule. The same unpermuted random vector need not give identical trajectories.
+
+All 3,200 isolated binary runs succeeded. This experiment cannot support an intrinsic difficulty ranking. On three symmetric beta distributions with continuous labels supplied by the target gate extension, all 9,600 runs also recovered the discrete gate, but first-selection times differed. Under $\operatorname{Beta}(5,5)$ the median was 29 steps for XOR and 55.5 for the constant-one gate. This is a timing difference in that setting, not a general ordering.
+
+\subsection{Continuous training accounts for most observed failures}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Exact hard recovery & XOR & AND & OR \\
+\midrule
+Original depth 1, 600 steps & 100\% & 100\% & 100\% \\
+Original depth 2, 600 steps & 100\% & 93\% & 93\% \\
+Original depth 3, 600 steps & 36\% & 30\% & 38\% \\
+New depth 3, 600 steps & 35\% & 39\% & 36\% \\
+Same new runs, 3,000 steps & 42\% & 49\% & 42\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each cell contains 100 seeds. At 3,000 steps there were 167 hard failures in the new standard cohort. Of these, 165 also misclassified at least one row before discretisation; only two were soft-exact and hard-wrong. This does not rule out additional harm from rounding on runs already making soft errors. It shows that rounding a fully correct classifier was uncommon among the failures in these trials.
+
+A pass-through prior increased initial variation and gradient norms yet reduced recovery. On its confirmation cohort, XOR, AND and OR recovered in 0\%, 24\% and 19\% of runs, versus 40\%, 49\% and 39\% under standard initialisation. A random preferred gate with matched initial confidence scored 27\%, 65\% and 56\%, respectively. Smaller random logits were also worse at depth three. The evidence does not support a common rule that larger initial gradients or more confident choices make a target easier to learn.
+
+\clearpage
+\section{Target alignment during training}
+\subsection{Why variation and parity alignment differ}
+Write a mixed gate as $q(a,b)=c+ua+vb+\beta ab$. Its interaction coefficient is $\beta=t_{00}-t_{01}-t_{10}+t_{11}$, where $t$ is the mixed table. A pass-through function can retain strong variation while giving $\beta=0$. In a tree with disjoint leaves, only the product term can contain all leaves of both child subtrees. Inductively, the coefficient of the full monomial at the root is $C=\prod_v\beta_v$ over internal gates.
+
+Let $y$ be parity and $\chi=\prod_i(1-2x_i)=1-2y$. On the uniform eight-bit table, every monomial omitting an input is orthogonal to $\chi$. The signed alignment with the correct target is therefore
+\[
+A=2\E[(2y-1)q(x)]=-2\E[q(x)\chi(x)]=-C/128 .
+\]
+The exact parity output has $A=1$, its complement has $A=-1$ and a constant output has $A=0$. A positive alignment is not sufficient for exact classification. The product computes small components without subtracting nearly equal averages. The identity applies at every checkpoint but does not predict the trajectory.
+
+There is also an exact stationary case. At uniform probabilities each gate gives $1/2$ and its input derivatives vanish. In a tree with a hidden layer the root receives the same inputs on every row, so its logit gradient under mean BCE cancels for balanced targets. Earlier gradients vanish through the root. This statement applies at exact uniform initialisation, not at every nearby random start.
+
+\subsection{Early prediction on a separate cohort}
+I reconstructed 12,600 saved checkpoints using all 16 probabilities and verified their soft margins and hard outcomes. The comparison was fixed before deriving the new features: standard parity at step 100, using only seeds not yet hard-exact. A regularised logistic model used loss, mean top gate probability and log input-layer gradient and update norms. The augmented model added signed log-transformed $A$. Models were fitted on 90 eligible seeds from the first cohort and evaluated on 92 from the second, of which 32 later succeeded. The old endpoint summaries were already known, so this is an independent-seed check of the new analysis, not a pristine holdout for the original experiment.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Early score & Evaluation AUC \\
+\midrule
+Loss, confidence, gradient and update norms & 0.634 \\
+Same baseline plus signed parity alignment & 0.811 \\
+Alignment alone (secondary) & 0.839 \\
+\bottomrule\end{tabular}
+\end{center}
+The paired AUC difference was 0.177 (conditional bootstrap 95\% interval $[0.074,0.287]$). Under this protocol alignment adds early ranking information beyond the fitted baseline. Descriptively, on the whole evaluation cohort the median alignment of eventual successes rose from $1.43\times10^{-8}$ at step 100 to 0.996 at step 300; median top probability rose from 0.236 to 0.999 over the same interval. Both changes fall within a single checkpoint gap, so their order is unresolved. The predictive comparison does not show that increasing alignment would itself cause recovery.
+
+\clearpage
+\section{Changing confidence without changing the function}
+For complementary gates, $F_j+F_{15-j}=1$ at every soft input. Moving equal probability from both members of a donor pair to both members of a recipient pair changes neither normalisation nor $q(a,b)$. At every node I moved half of each donor pair's smaller probability from both members to the pair containing the current argmax. This leaves the hard choice unchanged: the selected pair increases by equal amounts and every other pair decreases. It also leaves all four soft corners unchanged. The derivative with respect to logits can still change.
+
+At step 100 I forked the same balanced parity checkpoint: continue with the existing Adam state, reset Adam at unchanged logits, or reset Adam after redistribution. Both reset arms use the same fresh optimiser and the same remaining training budget. The intervention raised mean top probability by a median of about ten percentage points in each cohort. At branching the hard gates agreed exactly and the maximum soft output difference was below $10^{-12}$. The two new seed ranges were fixed before training. The primary comparison uses runs that were not hard-exact at step 100.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cohort & Eligible & Continue & Reset only & Reset + redistribution \\
+\midrule
+50000--50099 & 90 & 35 & 51 & 51 \\
+60000--60099 & 93 & 30 & 53 & 50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The table reports success counts at 3,000 steps. Redistribution minus reset was $0.0\pp$ (paired 95\% interval $[-6.7,6.7]\pp$) and $-3.2\pp$ ($[-10.8,3.2]\pp$). There were four wins and four losses in the first cohort, so equal totals do not mean identical training. The second had four wins and seven losses. This redistribution did not show a repeatable improvement over its matched control; the intervals do not prove equivalence. The comparison is not a test of entropy in isolation.
+
+\subsection{A separate optimiser effect}
+Reset alone improved over continuation by 17.8 and 24.7 percentage points, with 16 and 23 gains and no losses among eligible seeds. This was a secondary contrast but the direction repeated. Comparing the redistribution arm only with uninterrupted training would have attributed this gain to the wrong intervention. The result supports a narrow claim about restarting Adam at step 100 for this task. A reset changes both moments and the step counter. It does not tell us which component was responsible, nor that resetting is generally useful.
+
+Together the branch and trajectory results separate two ideas. Alignment is informative about the function learnt so far; the way probabilities are distributed is a property of its parametrisation. Increasing concentration at the same function did not give a reliable net benefit. The restart result instead gives a specific reason to examine optimiser history and the direction of actual updates.
+
+\clearpage
+\section{Changing the target or the tree}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Final exact recovery, 100 seeds per cell & Cohort 50000 & Cohort 60000 \\
+\midrule
+Balanced tree, parity, standard & 45\% & 37\% \\
+Balanced tree, parity, random bias & 22\% & 21\% \\
+Balanced tree, mixed, standard & 93\% & 92\% \\
+Balanced tree, mixed, random bias & 92\% & 91\% \\
+Unbalanced tree, parity, standard & 51\% & 51\% \\
+\bottomrule\end{tabular}
+\end{center}
+On the same balanced tree, the mixed target was recovered much more often than pure parity even though both labels are balanced. It has a four-input component: averaging its signed target over the last four inputs leaves a nonzero multiple of the first four inputs' parity, because the signed AND on the last four bits has nonzero mean. For pure eight-bit parity that average is zero. Random gate bias reduced pure parity recovery but had little net effect on the mixed target. Label balance alone cannot explain their difference. Other aspects of the targets change too, so this comparison does not isolate spectral order as a cause.
+
+Holding parity, input count and gate count fixed, the unbalanced depth-four tree gained 6 and 14 percentage points over the balanced depth-three tree. The paired intervals were $[-6,19]$ and $[4,24]$ points. Both differences were positive, but only the second interval excluded zero. This contrast changes wiring and depth together. It cautions against interpreting the earlier size/depth sweep as a universal rule that deeper trees are harder to train.
+
+\subsection{Answers and limitations}
+\textbf{RQ1.} The 16 isolated binary tasks are equivalent under the stated relabelling. The observed soft-input timing differences are setting-dependent.
+
+\textbf{RQ2.} Composed networks can fail despite known exact representations. The target and arrangement of gates matter. Width, shared inputs and trainable wiring were not systematically varied.
+
+\textbf{RQ3.} Initial gradient norm is not a common predictor. Signed alignment adds early ranking information on standard parity, and the controlled branches distinguish that predictive finding from probability redistribution and optimiser restart effects. None of these is a complete convergence explanation.
+
+The next focused experiment would separate Adam's counter from its moment estimates and examine the direction of subsequent updates. Comparing other target families and architectures would then clarify the limits of the mechanism. No general mitigation is claimed.
+
+\clearpage
+\section{Reproduction}
+The accompanying bundle includes source, fixed configurations, per-seed results and tests. Its replay recalculates the early diagnostic and paired comparisons from saved records. Retraining is separate: numerical differences across library versions or machines are possible. The frozen earlier data are kept distinct from new outputs. Use the bundle instructions for exact commands, output paths and environment versions.
+
+\begin{thebibliography}{9}
+\bibitem{petersen22} F. Petersen, C. Borgelt, H. Kuehne, and O. Deussen.
+\emph{Deep Differentiable Logic Gate Networks}. NeurIPS, 2022.
+\href{https://arxiv.org/abs/2210.08277}{arXiv:2210.08277}.
+\bibitem{petersen24} F. Petersen, H. Kuehne, C. Borgelt, J. Welzel, and S. Ermon.
+\emph{Convolutional Differentiable Logic Gate Networks}. NeurIPS, 2024.
+\href{https://arxiv.org/abs/2411.04732}{arXiv:2411.04732}.
+\bibitem{yousefi25} S. Yousefi, A. Plesner, T. Aczel, and R. Wattenhofer.
+\emph{Mind the Gap: Removing the Discretization Gap in Differentiable Logic Gate Networks}. NeurIPS, 2025.
+\href{https://arxiv.org/abs/2506.07500}{arXiv:2506.07500}.
+\bibitem{ruttgers26} L. R\"uttgers, T. Aczel, A. Plesner, and R. Wattenhofer.
+\emph{Light Differentiable Logic Gate Networks}. ICLR, 2026.
+\href{https://arxiv.org/abs/2510.03250}{arXiv:2510.03250}.
+\bibitem{mommen26} W. Mommen, L. Keuninckx, M. Hartmann, W. Van Leekwijck, and P. Wambacq.
+\emph{Fully Trainable Deep Differentiable Logic Gate Networks and Lookup Table Networks}. Preprint, 2026.
+\href{https://arxiv.org/abs/2607.09399}{arXiv:2607.09399}.
+\end{thebibliography}
+\end{document}

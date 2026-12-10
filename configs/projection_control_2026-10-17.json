@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-17",
+  "paired_seed_start": 30000,
+  "confirmation_seed_start": 40000,
+  "num_seeds": 100,
+  "depth": 3,
+  "target_gate_codes": [6, 8, 14],
+  "steps": 3000,
+  "learning_rate": 0.05,
+  "temperature": 1.0,
+  "noise_std": 0.1,
+  "preferred_probability_without_noise": 0.8,
+  "projection_choice_seed_offset": 1000007,
+  "random_gate_choice_seed_offset": 2000033,
+  "checkpoints": [0, 20, 100, 300, 600, 1200, 3000],
+  "hybrid_checkpoints": [600, 3000],
+  "dtype": "float64"
+}

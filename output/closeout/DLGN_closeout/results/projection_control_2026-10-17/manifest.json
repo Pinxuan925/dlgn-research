@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-17",
+  "config": {
+    "date": "2026-10-17",
+    "paired_seed_start": 30000,
+    "confirmation_seed_start": 40000,
+    "num_seeds": 100,
+    "depth": 3,
+    "target_gate_codes": [
+      6,
+      8,
+      14
+    ],
+    "steps": 3000,
+    "learning_rate": 0.05,
+    "temperature": 1.0,
+    "noise_std": 0.1,
+    "preferred_probability_without_noise": 0.8,
+    "projection_choice_seed_offset": 1000007,
+    "random_gate_choice_seed_offset": 2000033,
+    "checkpoints": [
+      0,
+      20,
+      100,
+      300,
+      600,
+      1200,
+      3000
+    ],
+    "hybrid_checkpoints": [
+      600,
+      3000
+    ],
+    "dtype": "float64"
+  },
+  "python": "3.11.7",
+  "torch": "2.4.1+cpu",
+  "pandas": "2.1.4",
+  "torch_num_threads": 16,
+  "status": "complete",
+  "source_sha256": {
+    "configs\\projection_control_2026-10-17.json": "5c77221e0257e684bf64342b549ba67eecbb7cb1bf6ebe6094a49700301fbc93",
+    "scripts\\run_projection_control.py": "2e5ed2fb0285915ea8dbdd63316d4d644178e7bca13c9c5b971008e4530b3feb",
+    "docs\\PROJECTION_CONTROL_DESIGN.md": "c0c71cae5efe26dca17e4c251a7d99e05543c170cc74594eda4700c1f392c442",
+    "src\\dlgn_trainability\\gates.py": "681b18b3a0fef1bf0f413b541c7e3ece2103b2d70d66c12697b6ce561878ec7b",
+    "src\\dlgn_trainability\\circuits.py": "36c0bff94649fd4222f3a950fb88afb231a3a870aed1109c88d25e8234980714",
+    "src\\dlgn_trainability\\followup.py": "8298e7fafdf14b36ab6c21fa51d4dd394f09727cd8575c858a3e02353a6ed711",
+    "src\\dlgn_trainability\\projection_control.py": "ea8f83f97a30e4ca20123eb45413be47355245b4bb62e3b33a8a30d52004c332"
+  },
+  "preserved_sha256": {
+    "results\\circuits\\runs.csv": "093d6128c024d70bb133219ef4369958c13ec25da3a7a9459da87e7f0fc4bf75",
+    "results\\followup_2026-10-17\\manifest.json": "43052421742c1c0bc5e662125685c3441a7e5a8fbf63c6c6ba20400c40f2bebf",
+    "results\\followup_2026-10-17\\endpoints.csv": "56c773b964aa4024ef9a78ebab3d46bf3c6257f19b8b92b7af358c6f08cf820e",
+    "results\\followup_2026-10-17\\gates.csv": "e64662e8f22284f89b5f0d01f13ceab331eb867b72065cdc7d3203aad0d5c84a",
+    "results\\followup_2026-10-17\\hybrids.csv": "c4f52b7ab5aa8beb851a4e098577e83e86f9fc3a7e7fc61a43871d53b93ef124"
+  },
+  "new_training_trajectories": 1500,
+  "reused_standard_trajectories": 300,
+  "elapsed_seconds": 370.2813519999909
+}

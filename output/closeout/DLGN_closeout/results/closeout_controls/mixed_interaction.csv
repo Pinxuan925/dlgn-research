@@ -1,0 +1,3 @@
+cohort,n,difference_in_differences,bootstrap_low,bootstrap_high
+50000,100,0.22,0.08,0.36
+60000,100,0.15,0.01,0.29

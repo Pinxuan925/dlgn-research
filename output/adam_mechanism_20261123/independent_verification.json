@@ -1,0 +1,239 @@
+{
+  "status": "passed",
+  "endpoint_checks": 24,
+  "individual_endpoints": 2400,
+  "maximum_loss_error": 3.3306690738754696e-16,
+  "maximum_margin_error": 6.106226635438361e-16,
+  "maximum_exact_p_error": 1.1102230246251565e-16,
+  "checks": [
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r000",
+      "n": 100,
+      "success": 42,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 3.885780586188048e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r001",
+      "n": 100,
+      "success": 42,
+      "loss_error": 2.5500435096859064e-16,
+      "margin_error": 3.885780586188048e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r010",
+      "n": 100,
+      "success": 59,
+      "loss_error": 2.3636962612899604e-16,
+      "margin_error": 5.551115123125783e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r011",
+      "n": 100,
+      "success": 55,
+      "loss_error": 2.272419990893837e-16,
+      "margin_error": 3.885780586188048e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r100",
+      "n": 100,
+      "success": 42,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r101",
+      "n": 100,
+      "success": 42,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.996003610813204e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r110",
+      "n": 100,
+      "success": 65,
+      "loss_error": 2.3288662664988635e-16,
+      "margin_error": 4.996003610813204e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 70000,
+      "arm": "r111",
+      "n": 100,
+      "success": 59,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 6.106226635438361e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r000",
+      "n": 100,
+      "success": 48,
+      "loss_error": 2.346281263894412e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r001",
+      "n": 100,
+      "success": 48,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r010",
+      "n": 100,
+      "success": 71,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r011",
+      "n": 100,
+      "success": 69,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.996003610813204e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r100",
+      "n": 100,
+      "success": 48,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 5.551115123125783e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r101",
+      "n": 100,
+      "success": 48,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 6.106226635438361e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r110",
+      "n": 100,
+      "success": 69,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 5.551115123125783e-16
+    },
+    {
+      "study": "adam_state_20261123",
+      "cohort": 80000,
+      "arm": "r111",
+      "n": 100,
+      "success": 63,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 90000,
+      "arm": "keep",
+      "n": 100,
+      "success": 43,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 5.551115123125783e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 90000,
+      "arm": "reset_v",
+      "n": 100,
+      "success": 60,
+      "loss_error": 2.4893959506624985e-16,
+      "margin_error": 6.106226635438361e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 90000,
+      "arm": "length_only",
+      "n": 100,
+      "success": 69,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 90000,
+      "arm": "direction_only",
+      "n": 100,
+      "success": 48,
+      "loss_error": 2.2854981795994433e-16,
+      "margin_error": 4.996003610813204e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 100000,
+      "arm": "keep",
+      "n": 100,
+      "success": 41,
+      "loss_error": 3.3306690738754696e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 100000,
+      "arm": "reset_v",
+      "n": 100,
+      "success": 59,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 100000,
+      "arm": "length_only",
+      "n": 100,
+      "success": 72,
+      "loss_error": 1.6132928326584306e-16,
+      "margin_error": 4.996003610813204e-16
+    },
+    {
+      "study": "adam_geometry_20261123",
+      "cohort": 100000,
+      "arm": "direction_only",
+      "n": 100,
+      "success": 41,
+      "loss_error": 2.220446049250313e-16,
+      "margin_error": 4.440892098500626e-16
+    }
+  ],
+  "memory": [
+    {
+      "cohort": 70000,
+      "median_seed_coordinate_median_inherited_fraction": 0.9999995795490854,
+      "median_seed_coordinate_median_old_v_over_g_squared": 2380.7786950851173
+    },
+    {
+      "cohort": 80000,
+      "median_seed_coordinate_median_inherited_fraction": 0.999999424544889,
+      "median_seed_coordinate_median_old_v_over_g_squared": 1739.4934993438976
+    }
+  ],
+  "verifier_sha256": "67b08807a51c45712d700d48d82f9c329c7bfb3275d8c60c903cbc35ac1aac9f"
+}

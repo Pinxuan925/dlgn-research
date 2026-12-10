@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-17",
+  "old_seed_start": 20000,
+  "new_seed_start": 30000,
+  "num_seeds": 100,
+  "depths": [2, 3],
+  "target_gate_codes": [6, 8, 14],
+  "baseline_steps": 600,
+  "extended_steps": 3000,
+  "learning_rate": 0.05,
+  "temperature": 1.0,
+  "init_stds": [1.0, 0.1],
+  "checkpoints": [0, 20, 100, 300, 600, 1200, 3000],
+  "hybrid_checkpoints": [600, 3000],
+  "dtype": "float64"
+}

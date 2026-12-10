@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-17",
+  "config": {
+    "date": "2026-10-17",
+    "old_seed_start": 20000,
+    "new_seed_start": 30000,
+    "num_seeds": 100,
+    "depths": [
+      2,
+      3
+    ],
+    "target_gate_codes": [
+      6,
+      8,
+      14
+    ],
+    "baseline_steps": 600,
+    "extended_steps": 3000,
+    "learning_rate": 0.05,
+    "temperature": 1.0,
+    "init_stds": [
+      1.0,
+      0.1
+    ],
+    "checkpoints": [
+      0,
+      20,
+      100,
+      300,
+      600,
+      1200,
+      3000
+    ],
+    "hybrid_checkpoints": [
+      600,
+      3000
+    ],
+    "dtype": "float64"
+  },
+  "python": "3.11.7",
+  "torch": "2.4.1+cpu",
+  "pandas": "2.1.4",
+  "torch_num_threads": 16,
+  "source_sha256": {
+    "configs\\circuit_followup_2026-10-17.json": "8634c01fe83304cdac8ba5ece31c0330d87b59803042e3ae614186556ab42d1d",
+    "scripts\\run_circuit_followup.py": "eb347323e82380b0fb7097ea9d1a144f4b2c2f17e29f451543c148461da34c6c",
+    "docs\\FOLLOWUP_DESIGN_2026-10-17.md": "2487215e798224ed096e1d9f2a7efebe04f3eaefa43c3797cd7a91e3f1a9f157",
+    "src\\dlgn_trainability\\gates.py": "681b18b3a0fef1bf0f413b541c7e3ece2103b2d70d66c12697b6ce561878ec7b",
+    "src\\dlgn_trainability\\circuits.py": "36c0bff94649fd4222f3a950fb88afb231a3a870aed1109c88d25e8234980714",
+    "src\\dlgn_trainability\\followup.py": "8298e7fafdf14b36ab6c21fa51d4dd394f09727cd8575c858a3e02353a6ed711"
+  },
+  "original_runs_sha256": "093d6128c024d70bb133219ef4369958c13ec25da3a7a9459da87e7f0fc4bf75",
+  "status": "complete",
+  "elapsed_seconds": 194.6334923999966,
+  "unique_training_trajectories": 1800
+}

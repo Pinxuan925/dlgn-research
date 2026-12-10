@@ -1,0 +1,16 @@
+{
+  "cohorts": {
+    "confirmation_40000": {
+      "seeds": 92,
+      "median_top_probability_increase": 0.10131504611398702,
+      "median_entropy_change": -0.26633317634913223
+    },
+    "paired_30000": {
+      "seeds": 90,
+      "median_top_probability_increase": 0.10157962910854608,
+      "median_entropy_change": -0.2674341286146932
+    }
+  },
+  "max_forward_change": 6.106226635438361e-16,
+  "passes_magnitude_gate": true
+}

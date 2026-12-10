@@ -1,0 +1,20 @@
+{
+  "discovery_n": 90,
+  "discovery_successes": 32,
+  "evaluation_n": 92,
+  "evaluation_successes": 32,
+  "baseline_auc": 0.634375,
+  "with_alignment_auc": 0.8114583333333333,
+  "standalone_alignment_auc": 0.8390625,
+  "paired_delta_auc": 0.17708333333333326,
+  "conditional_bootstrap_delta_95": [
+    0.07447916666666665,
+    0.28699218750000005
+  ],
+  "reconstructed_checkpoints": 12600,
+  "soft_exact_boundary_disagreements": 0,
+  "source_sha256": {
+    "gates.csv": "c30ead92f8f78baa03430fc6d1c3f4e462cc2461210220372535ff638e0563cb",
+    "endpoints.csv": "7215adc731b029d5c24cd1a2489bda59d90b780228db041d10befe03ac25d665"
+  }
+}
